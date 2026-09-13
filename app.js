@@ -15,10 +15,11 @@ async function loadContent() {
   return response.json();
 }
 
-function projectCard(project) {
+function projectCard(project, index = 0) {
   return `<article class="project-card">
-    <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" width="720" height="540">
+    <img src="${escapeHtml(project.image)}" alt="${escapeHtml(project.imageAlt)}" width="720" height="540" loading="lazy">
     <div class="project-card-body">
+      <div class="project-meta"><span class="project-number">${String(index + 1).padStart(2, "0")}</span><span>${escapeHtml(project.status)}</span></div>
       <h3>${escapeHtml(project.title)}</h3>
       <p>${escapeHtml(project.summary)}</p>
       <a href="${escapeHtml(project.link)}">Read project</a>
@@ -36,7 +37,7 @@ function publicationItem(p) {
 function personCard(person) {
   const initials = person.name.split(" ").map(part => part[0]).slice(0, 2).join("");
   const photo = person.image
-    ? `<img class="person-photo" src="${escapeHtml(person.image)}" alt="Portrait of ${escapeHtml(person.name)}">`
+    ? `<img class="person-photo" src="${escapeHtml(person.image)}" alt="Portrait of ${escapeHtml(person.name)}" width="96" height="96" loading="lazy">`
     : `<div class="person-initials" aria-hidden="true">${escapeHtml(initials)}</div>`;
   return `<article class="person">${photo}<div><h2>${escapeHtml(person.name)}</h2><p class="person-role">${escapeHtml(person.role)}</p><p>${escapeHtml(person.institution)}</p><p>${escapeHtml(person.bio)}</p></div></article>`;
 }
@@ -50,6 +51,10 @@ function renderHome(data) {
   const papers = document.querySelector("#recent-publications");
   if (projects) projects.innerHTML = data.projects.slice(0, 3).map(projectCard).join("");
   if (papers) papers.innerHTML = data.publications.slice(0, 3).map(publicationItem).join("");
+  const latestYear = document.querySelector("#latest-publication-year");
+  if (latestYear && data.publications.length) {
+    latestYear.textContent = `Peer-reviewed research / ${Math.max(...data.publications.map(p => Number(p.year)))}`;
+  }
 }
 
 function renderResearch(data) {
