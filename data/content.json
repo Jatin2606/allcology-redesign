@@ -1,0 +1,161 @@
+{
+  "projects": [
+    {
+      "title": "SnapperGPS on Freshwater Turtles",
+      "slug": "snappergps",
+      "status": "Active research",
+      "summary": "Testing a small, affordable, open-source GNSS receiver developed at the University of Oxford to better understand freshwater turtle movement and behavior.",
+      "image": "/assets/snappergps.jpg",
+      "imageAlt": "SnapperGPS receiver components prepared for turtle tracking",
+      "link": "/research/snappergps/",
+      "details": [
+        "Many turtle species are difficult to observe, so much of their behavior remains poorly understood. Satellite and GPS tags have been used on marine turtles for decades, but these units are often large, power hungry, and expensive. Researchers at the University of Oxford developed SnapperGPS as a small, low-cost, low-power GNSS receiver for tracking wildlife.",
+        "The circuit boards are only a few centimeters across and can operate for more than a year on a small lithium polymer battery. The SnapperGPS platform can also pair with an accelerometer, allowing researchers to combine location fixes with movement data across three dimensions.",
+        "Our work tests these receivers on alligator snapping turtles, gopher tortoises, river cooters, and other freshwater species. The goal is to make high-resolution wildlife tracking practical for smaller animals and longer field studies."
+      ],
+      "gallery": [
+        {"image":"/assets/snappergps.jpg","alt":"SnapperGPS receiver and supporting components"},
+        {"image":"/assets/snappergps-accelerometer.jpg","alt":"Accelerometer board used with a SnapperGPS receiver"}
+      ],
+      "resources": [
+        {"label":"Visit SnapperGPS","url":"https://snappergps.info/"},
+        {"label":"Read the Oxford research paper","url":"https://ora.ox.ac.uk/"}
+      ]
+    },
+    {
+      "title": "The Burrow Bot",
+      "slug": "burrow-bot",
+      "status": "Technology development",
+      "summary": "Designing a compact robotic platform with an AI-capable camera, lidar, and environmental sensors to improve wildlife surveys inside tortoise burrows.",
+      "image": "/assets/burrow-bot.jpg",
+      "imageAlt": "Prototype Burrow Bot robotic platform and its electronics",
+      "link": "/research/burrow-bot/",
+      "details": [
+        "The Burrow Bot is a small tracked robotic platform designed to investigate the underground environment of burrowing wildlife, especially gopher tortoises. The prototype is approximately 15 centimeters wide and 8 centimeters tall, allowing it to enter most adult gopher tortoise burrows.",
+        "A Raspberry Pi computer coordinates an AI-capable camera, lidar, and temperature and humidity sensors. Together, these tools can document animals, measure burrow conditions, and help the vehicle map its surroundings.",
+        "The platform uses ROS 2 and can be controlled from a laptop through a tethered connection. Future versions may add wireless control and onboard power for longer, less intrusive surveys."
+      ],
+      "gallery": [
+        {"image":"/assets/burrow-bot.jpg","alt":"Electronics and sensors mounted on the Burrow Bot prototype"},
+        {"image":"/assets/burrow-bot-front.png","alt":"Front view of the tracked Burrow Bot prototype"},
+        {"image":"/assets/burrow-bot-back.png","alt":"Rear view of the tracked Burrow Bot prototype"}
+      ],
+      "resources": []
+    },
+    {
+      "title": "Suwannee Alligator Snapping Turtle",
+      "slug": "suwannee-turtle",
+      "status": "Long-term monitoring",
+      "summary": "A capture-mark-recapture study investigating survival, population structure, movement, and conservation status in the Suwannee River.",
+      "image": "/assets/suwannee-turtle.jpg",
+      "imageAlt": "Researcher holding a Suwannee alligator snapping turtle during fieldwork",
+      "link": "/research/suwannee-turtle/",
+      "details": [
+        "The Suwannee alligator snapping turtle is an iconic freshwater species found only in the Suwannee River drainage of Georgia and Florida. It is listed as threatened in both states. Our long-term capture-mark-recapture study examines its population status in Florida.",
+        "The study has captured approximately 200 individual turtles and indicates high adult survival. A stage-based projection matrix suggests the population is near stable but may be in slight decline.",
+        "Continued monitoring will reduce uncertainty around survival and population growth. New work also focuses on clutch size, nesting success, hatching success, and first-year survival, all of which are important for stronger conservation models."
+      ],
+      "gallery": [
+        {"image":"/assets/suwannee-turtle.jpg","alt":"Suwannee alligator snapping turtle being measured during field research"},
+        {"image":"/assets/travis-field.jpg","alt":"Travis Thomas holding an alligator snapping turtle in the Suwannee River"}
+      ],
+      "resources": [
+        {"label":"Read the population status paper","url":"https://doi.org/10.2744/CCB-1500.1"}
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "year": 2024,
+      "title": "Demography of a Previously Undocumented Diamondback Terrapin Population",
+      "authors": "D. Catizone, T. M. Thomas, C. M. Romagosa, and M. M. Lamont",
+      "journal": "Estuaries and Coasts",
+      "url": "https://link.springer.com/article/10.1007/s12237-024-01380-5"
+    },
+    {
+      "year": 2024,
+      "title": "Home Range and Habitat Selection of the Suwannee Alligator Snapping Turtle in the Suwannee River, Florida",
+      "authors": "T. M. Thomas, K. M. Enge, E. Suarez, P. Schueller, B. Bankovich, and E. H. Leone",
+      "journal": "Chelonian Conservation and Biology 22(2): 146-155",
+      "url": "https://doi.org/10.2744/CCB-1583.1"
+    },
+    {
+      "year": 2023,
+      "title": "Water Temperature and Season Length Interact to Explain a Rare Non-linear Ecogeographical Cline in Body Size",
+      "authors": "S. C. Barry, M. D. Smith, B. Heres, T. M. Thomas, B. J. Hall-Scharf, and H. J. Brockmann",
+      "journal": "Journal of Biogeography",
+      "url": "https://doi.org/10.1111/jbi.14730"
+    },
+    {
+      "year": 2023,
+      "title": "Variation in Relative Abundance, Population Structure, and Body Size of the Suwannee Alligator Snapping Turtle",
+      "authors": "T. M. Thomas, K. M. Enge, E. Suarez, S. C. Barry, and S. A. Johnson",
+      "journal": "Southeastern Naturalist 22(12): 264-274",
+      "url": "https://doi.org/10.1656/058.022.0sp1216"
+    },
+    {
+      "year": 2023,
+      "title": "Distribution and Relative Abundance of Macrochelys in the Florida Panhandle",
+      "authors": "K. M. Enge, J. Mays, T. M. Thomas, P. Hill, T. Stonecypher, and M. Fedler",
+      "journal": "Southeastern Naturalist 22(12): 359-377",
+      "url": "https://doi.org/10.1656/058.022.0sp1205"
+    },
+    {
+      "year": 2022,
+      "title": "Population Status of the Suwannee Alligator Snapping Turtle in the Suwannee River, Florida",
+      "authors": "T. M. Thomas, K. M. Enge, E. Suarez, and G. R. Johnston",
+      "journal": "Chelonian Conservation and Biology 21(1): 2-10",
+      "url": "https://doi.org/10.2744/CCB-1500.1"
+    },
+    {
+      "year": 2022,
+      "title": "Occupancy of the Diamond-backed Terrapin on Coastal Islands in the Suwannee River Estuary, Florida",
+      "authors": "T. M. Thomas, W. Boone, M. S. Allen, C. Martin, and S. A. Johnston",
+      "journal": "Herpetological Conservation and Biology 17(3): 560-566",
+      "url": "https://www.herpconbio.org/Volume_17/Issue_3/Thomas_etal_2022.pdf"
+    },
+    {
+      "year": 2021,
+      "title": "Distribution and Relative Abundance of the Suwannee Alligator Snapping Turtle",
+      "authors": "K. M. Enge, D. J. Stevenson, T. M. Thomas, G. R. Johnston, J. B. Jensen, B. S. Stegenga, H. C. Chandler, and P. E. Moler",
+      "journal": "Chelonian Conservation and Biology 20(2): 184-199",
+      "url": "https://doi.org/10.2744/CCB-1488.1"
+    },
+    {
+      "year": 2019,
+      "title": "The Alligator Snapping Turtle",
+      "authors": "T. M. Thomas and K. Enge",
+      "journal": "Amphibians and Reptiles of Florida, University of Florida Press",
+      "url": "https://upf.com/book.asp?id=9781683400448"
+    },
+    {
+      "year": 2015,
+      "title": "Population Structure and Body Size of the Suwannee Alligator Snapping Turtle in Northern Florida",
+      "authors": "G. R. Johnston, T. M. Thomas, E. Suarez, A. Lau, and J. C. Mitchell",
+      "journal": "Chelonian Conservation and Biology 14(1): 73-81",
+      "url": "https://doi.org/10.2744/ccab-14-01-73-81.1"
+    },
+    {
+      "year": 2014,
+      "title": "Taxonomic Assessment of Alligator Snapping Turtles, with the Description of Two New Species",
+      "authors": "T. M. Thomas, M. Granatosky, J. Bourque, K. Krysko, P. Moler, T. Gamble, E. Suarez, E. Leone, K. Enge, and J. Roman",
+      "journal": "Zootaxa 3786(2): 141-165",
+      "url": "https://mapress.com/zt/article/view/zootaxa.3786.2.4"
+    }
+  ],
+  "team": [
+    {"name":"Wes Boone","role":"Researcher","institution":"Clemson University","bio":"A conservation ecologist with broad interests in ecology and wildlife research.","image":"/assets/wes-boone.jpg"},
+    {"name":"Kevin Enge","role":"Research Scientist","institution":"Florida Fish and Wildlife Conservation Commission","bio":"An expert herpetologist with more than 30 years of research experience.","image":"/assets/kevin-enge.jpg"},
+    {"name":"Jeremy Geiger","role":"Wildlife Technician","institution":"Nature Coast Biological Station","bio":"Supports research on imperiled species and field monitoring programs.","image":""},
+    {"name":"Eric Suarez","role":"Biological Scientist","institution":"University of Florida","bio":"Works with the Croc Docs and studies wildlife ecology and conservation.","image":""},
+    {"name":"Shea Husband","role":"Biological Scientist","institution":"Nature Coast Biological Station","bio":"Studies freshwater and marine ecology, including terrapin bycatch reduction.","image":""},
+    {"name":"Steve A. Johnson","role":"Professor","institution":"University of Florida","bio":"Focuses on the conservation of reptiles and amphibians.","image":"/assets/steve-johnson.jpg"},
+    {"name":"Jatin Shivaprakash","role":"Software Developer","institution":"University of Florida","bio":"Supports the research program through software development and technical implementation.","image":""}
+  ],
+  "presentations": [
+    {"year":2023,"title":"Juvenile Survival and Growth Probability in the Suwannee Alligator Snapping Turtle","event":"International Symposium on the Conservation and Biology of Tortoises and Freshwater Turtles","location":"Tucson, Arizona"},
+    {"year":2023,"title":"Tracking Turtles: An Overview of SnapperGPS and Potential Applications","event":"International Symposium on the Conservation and Biology of Tortoises and Freshwater Turtles","location":"Charleston, South Carolina"},
+    {"year":2022,"title":"Effect of Different Bycatch Reduction Devices on Diamondback Terrapin Exclusion","event":"Turtle Survival Alliance Conference","location":"Tucson, Arizona"},
+    {"year":2022,"title":"The Suwannee Alligator Snapping Turtle in Florida","event":"Turtle Survival Alliance Conference","location":"Tucson, Arizona"}
+  ]
+}
