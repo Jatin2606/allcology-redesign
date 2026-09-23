@@ -1,6 +1,8 @@
 # Allcology redesign
 
-This checkout is **V2**, developed on the `codex/allcology-v2` branch. V1 remains unchanged on `main`. V2 uses Framer-inspired visual styling in the existing static site, not the Framer website builder or a React/Framer Motion migration.
+This checkout is **V3**, developed on the `codex/allcology-v3` branch. V1 remains unchanged on `main`, and V2 remains unchanged on `codex/allcology-v2`.
+
+V3 is a classic academic lab outline based on Travis's updated page requirements. See [V3_NOTES.md](V3_NOTES.md) for its pages, Canopy palette, and placeholder policy.
 
 A static, multi-page academic website for Travis M. Thomas. It is designed for Vercel and can read approved content from Google Sheets through a bound Google Apps Script.
 
@@ -11,10 +13,10 @@ The current site is a working preview populated from the previous Allcology webs
 From this directory, run:
 
 ```bash
-python3 -m http.server 4174
+python3 -m http.server 4175
 ```
 
-Open `http://localhost:4174`. The V1 preview can continue running separately on port 4173.
+Open `http://localhost:4175`. V1 and V2 can continue running separately on ports 4173 and 4174.
 
 ## Google Sheets setup
 
