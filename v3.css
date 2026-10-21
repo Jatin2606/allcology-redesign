@@ -163,7 +163,14 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
 .article h3 { font-size: 22px; }
 .article p { margin: 9px 0 0; color: var(--leaf); font-size: 14px; }
 
-.teaching-principles { margin-top: 60px; }
+.teaching-framework { border-top: 1px solid var(--parchment); border-bottom: 1px solid var(--parchment); }
+.teaching-philosophy { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 48px; align-items: start; padding: 42px 44px; background: var(--white); }
+.teaching-philosophy .side-note { padding-top: 8px; color: var(--forest); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.teaching-philosophy .prose { max-width: 780px; }
+.teaching-philosophy .prose h2 { margin-bottom: 20px; }
+.teaching-philosophy .prose p { max-width: 720px; margin: 0; }
+.teaching-principles { margin-top: 0; }
+.teaching-framework .method-card { min-height: 230px; border-bottom: 0; }
 .discipline-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; }
 .discipline-grid article { padding-top: 22px; border-top: 1px solid var(--parchment); }
 .discipline-grid p { color: var(--leaf); font-size: 14px; }
@@ -238,6 +245,9 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
   .tab { white-space: normal; }
   .course { grid-template-columns: 1fr; gap: 9px; }
   .framework, .focus-grid, .project-grid, .team-grid, .method-grid, .discipline-grid { grid-template-columns: 1fr; }
+  .teaching-philosophy { grid-template-columns: 1fr; gap: 16px; padding: 28px 22px 30px; }
+  .teaching-philosophy .side-note { padding-top: 0; }
+  .teaching-philosophy .prose h2 { font-size: 31px; }
   .method-card + .method-card { padding-left: 0; border-left: 0; }
   .method-number { margin-bottom: 25px; }
   .feature-list a { grid-template-columns: 34px 1fr; gap: 11px; }
