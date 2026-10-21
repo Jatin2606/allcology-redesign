@@ -2,11 +2,11 @@
 
 This checkout is **V3**, developed on the `codex/allcology-v3` branch. V1 remains unchanged on `main`, and V2 remains unchanged on `codex/allcology-v2`.
 
-V3 is a classic academic lab outline based on Travis's updated page requirements. See [V3_NOTES.md](V3_NOTES.md) for its pages, Canopy palette, and placeholder policy.
+V3 is the website for the **Ecosystem Technology and Analytics Lab (ETAL)**. The current content was integrated from Travis's October 2026 Word brief and publication workbook. See [V3_NOTES.md](V3_NOTES.md) for the page map, Canopy palette, and remaining content needs.
 
 A static, multi-page academic website for Travis M. Thomas. It is designed for Vercel and can read approved content from Google Sheets through a bound Google Apps Script.
 
-The current site is a working preview populated from the previous Allcology website. Before connecting Google Sheets or launching on the live domain, work through [QUESTIONS_FOR_TRAVIS.md](QUESTIONS_FOR_TRAVIS.md).
+The current site is a working preview populated with approved lab copy, project descriptions, teaching material, team names, photographs, and 27 publication records. Before connecting Google Sheets or launching on the live domain, work through [QUESTIONS_FOR_TRAVIS.md](QUESTIONS_FOR_TRAVIS.md).
 
 ## Local preview
 

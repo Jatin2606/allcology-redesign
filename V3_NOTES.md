@@ -1,17 +1,19 @@
-# Allcology V3 content outline
+# ETAL V3 website
 
-V3 is a separate website concept based on requirements supplied by Travis. It lives on the `codex/allcology-v3` branch and does not replace V1 or V2.
+V3 is the active website concept for the Ecosystem Technology and Analytics Lab. It lives on the `codex/allcology-v3` branch and does not replace V1 or V2.
 
 ## Pages
 
 - Home
-- About the Lab
-- Teaching
 - Research
 - Projects
-- Team
-- Blog
+- People
+- Teaching
+- Publications
+- News
 - Contact
+
+The unlinked `/about/` route remains available as an extended lab overview. The old `/blog/` route redirects to `/news/`.
 
 ## Canopy palette
 
@@ -21,11 +23,20 @@ V3 is a separate website concept based on requirements supplied by Travis. It li
 - Warm cream: `#FAF6EC`
 - Parchment: `#E3DCC4`
 
-## Placeholder policy
+## Content sources
 
-Text marked as placeholder is structural draft copy. Project names, member names, dates, biographies, papers, course details, lecture details, workshop details, and Galapagos content should be replaced after review.
+- `Website --LAB-2026.docx`: lab identity, research, projects, teaching, people, and embedded photographs
+- `Publications_list.xlsx`: publication archive from 2012 through 2026
+- Earlier V3 requirements: contact workflow, open lectures, workshops, and Jatin Shivaprakash's software role
 
-Existing field photographs are used only to demonstrate placement. The Galapagos and generic team/project slots use explicit photo placeholders.
+## Remaining content
+
+- Headshots and biographies for Shea Husband and Jensen Miller
+- Portrait for Jatin Shivaprakash
+- Confirmed news headlines, dates, and photographs
+- Open lecture and workshop schedules
+- Final details for Almost Everything Science
+- A live contact-form service, if email-draft fallback is not preferred
 
 ## Preview
 
