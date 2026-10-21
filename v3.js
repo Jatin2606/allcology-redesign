@@ -111,7 +111,7 @@ if (contactForm) {
     const data = new FormData(contactForm);
     const subject = `[ETAL website] ${data.get("topic")}`;
     const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`;
-    document.querySelector("#form-status").textContent = "Opening an email draft for your review.";
+    document.querySelector("#form-status").textContent = "Preparing your message.";
     window.location.href = `mailto:travis.thomas@ufl.edu?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
