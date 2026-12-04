@@ -9,7 +9,7 @@
   --cream: #FAF6EC;
   --parchment: #E3DCC4;
   --white: #FFFCF5;
-  --content: min(1180px, calc(100% - 64px));
+  --content: calc(100% - 64px);
   --radius: 6px;
 }
 
@@ -202,7 +202,7 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
 .brd-hero-image figcaption { max-width: 470px; }
 
 .brd-tool-shell { border-top: 1px solid var(--parchment); border-bottom: 1px solid var(--parchment); background: var(--white); display: grid; grid-template-columns: minmax(0, 1fr); }
-.brd-controls { min-width: 0; padding: 64px max(32px, calc((100vw - 1040px) / 2)) 68px; border-bottom: 1px solid var(--parchment); }
+.brd-controls { min-width: 0; padding: 64px 32px 68px; border-bottom: 1px solid var(--parchment); }
 .brd-controls h2, .brd-result-head h2 { font-size: 35px; }
 .brd-section-intro { max-width: 510px; margin: 16px 0 30px; color: var(--leaf); font-size: 14px; }
 .brd-form { display: block; }
@@ -265,7 +265,7 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
 .brd-dataset-note dd { margin: 5px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 25px; font-variant-numeric: tabular-nums; }
 .brd-dataset-note p { margin: 0; color: var(--earth); font-size: 11px; line-height: 1.6; }
 
-.brd-output { min-width: 0; padding: 64px max(32px, calc((100vw - 1040px) / 2)) 68px; scroll-margin-top: 20px; }
+.brd-output { min-width: 0; padding: 64px 32px 68px; scroll-margin-top: 20px; }
 .brd-opening-panel { display: grid; grid-template-columns: 1fr 1.25fr; grid-template-rows: auto auto; gap: 18px 30px; padding-bottom: 34px; border-bottom: 1px solid var(--parchment); }
 .brd-opening-heading { display: flex; flex-direction: column; justify-content: space-between; gap: 25px; }
 .brd-opening-heading div > span, .brd-result-head span { display: block; margin-bottom: 5px; color: var(--earth); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
@@ -315,7 +315,7 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
 .brd-comparison-row b { display: block; color: var(--forest); font-family: Georgia, "Times New Roman", serif; font-size: 19px; font-weight: 400; font-variant-numeric: tabular-nums; }
 .brd-empty { padding: 26px 0; color: var(--earth); font-size: 13px; }
 
-.brd-method-section { border-top: 1px solid var(--parchment); background: var(--white); padding: 84px max(32px, calc((100vw - 1180px) / 2)) 92px; display: grid; grid-template-columns: .68fr 1.32fr; gap: 78px; }
+.brd-method-section { border-top: 1px solid var(--parchment); background: var(--white); padding: 84px 32px 92px; display: grid; grid-template-columns: .68fr 1.32fr; gap: 78px; }
 .brd-method-copy p { max-width: 430px; margin: 18px 0 0; color: var(--leaf); font-size: 14px; }
 .brd-method-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 34px; border-top: 1px solid var(--parchment); }
 .brd-method-list article { padding: 24px 0; border-bottom: 1px solid var(--parchment); }
@@ -354,7 +354,7 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
   .brd-hero { gap: 42px; }
   .brd-hero h1 { font-size: 50px; }
   .brd-tool-shell { grid-template-columns: 1fr; }
-  .brd-controls, .brd-output { padding: 52px max(32px, calc((100vw - 960px) / 2)) 60px; }
+  .brd-controls, .brd-output { padding: 52px 32px 60px; }
   .brd-controls { border-right: 0; border-bottom: 1px solid var(--parchment); }
   .brd-opening-panel { grid-template-columns: minmax(180px, .72fr) minmax(0, 1.28fr); }
   .brd-roll-note { grid-column: 2; }
@@ -369,8 +369,8 @@ figcaption { margin-top: 10px; color: var(--earth); font-size: 11px; }
   .brd-hero-copy { max-width: 640px; }
   .brd-hero h1 { max-width: 610px; font-size: 48px; }
   .brd-hero-image { max-width: 640px; }
-  .brd-controls { padding: 52px max(24px, calc((100vw - 680px) / 2)) 56px; border-right: 0; border-bottom: 1px solid var(--parchment); }
-  .brd-output { padding: 52px max(24px, calc((100vw - 680px) / 2)) 56px; }
+  .brd-controls { padding: 52px 24px 56px; border-right: 0; border-bottom: 1px solid var(--parchment); }
+  .brd-output { padding: 52px 24px 56px; }
   .brd-opening-panel { grid-template-columns: .72fr 1.28fr; }
   .brd-roll-note { grid-column: 2; }
   .brd-comparison-section { grid-template-columns: 1fr; gap: 30px; }
