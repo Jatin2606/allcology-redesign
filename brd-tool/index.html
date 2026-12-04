@@ -7,7 +7,7 @@
   <title>BRD Sizing Tool | ETAL</title>
   <link rel="icon" href="/assets/sast-skull.jpg" type="image/jpeg">
   <link rel="stylesheet" href="/v3.css?v=20261204d">
-  <script src="/brd-tool/brd-tool.js?v=20261204b" defer></script>
+  <script src="/brd-tool/brd-tool.js?v=20261204f" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -141,17 +141,17 @@
             <div class="opening-measurements">
               <div class="field-group">
                 <label for="brd-width">Maximum width</label>
-                <div class="unit-input"><input id="brd-width" name="width" type="number" min="60" max="100" step="0.1" value="76.0" inputmode="decimal" required><span>mm</span></div>
+                <div class="unit-input"><input id="brd-width" name="width" type="number" min="60" max="100" step="0.1" value="77.0" inputmode="decimal" required><span>mm</span></div>
               </div>
 
               <div class="field-group">
                 <label for="brd-height">Maximum height</label>
-                <div class="unit-input"><input id="brd-height" name="height" type="number" min="48" max="90" step="0.1" value="67.0" inputmode="decimal" required><span>mm</span></div>
+                <div class="unit-input"><input id="brd-height" name="height" type="number" min="48" max="90" step="0.1" value="65.0" inputmode="decimal" required><span>mm</span></div>
               </div>
 
               <div class="field-group full">
                 <label for="brd-side-height">Side height</label>
-                <div class="unit-input"><input id="brd-side-height" name="sideHeight" type="number" min="40" max="80" step="0.1" value="51.0" inputmode="decimal" required><span>mm</span></div>
+                <div class="unit-input"><input id="brd-side-height" name="sideHeight" type="number" min="40" max="80" step="0.1" value="53.0" inputmode="decimal" required><span>mm</span></div>
                 <small>The straight side section before the upper and lower arches begin.</small>
               </div>
             </div>
@@ -178,13 +178,13 @@
       <div class="brd-output" aria-live="polite" aria-busy="true">
         <div class="brd-opening-panel">
           <div class="brd-opening-heading">
-            <div><span>BRD-A opening</span><strong id="opening-size">76.0 × 67.0 mm</strong></div>
+            <div><span>BRD-A opening</span><strong id="opening-size">77.0 × 65.0 mm</strong></div>
             <span id="opening-change">Baseline size</span>
           </div>
           <div class="brd-opening-stage" aria-hidden="true">
-            <div class="brd-opening" id="brd-opening"><span>76.0</span><i>67.0</i></div>
+            <div class="brd-opening" id="brd-opening"><span>77.0</span><i>65.0</i></div>
           </div>
-          <p class="brd-roll-note">Natural roll limit: <strong id="roll-limit">41.4°</strong></p>
+          <p class="brd-roll-note">Natural roll limit: <strong id="roll-limit">40.2°</strong></p>
         </div>
 
         <div id="brd-loading" class="brd-loading">
@@ -240,10 +240,10 @@
         <p>The browser model follows the supplied two-stage geometry: reject profiles larger than the opening, then test projected profiles across biologically plausible roll angles.</p>
       </div>
       <div class="brd-method-list">
-        <article><strong>Crabs</strong><p>Users can enter side-to-side width or carapace length. The paired measurements in the dataset build the sideways-entry profile, which is projected from 0° to 48°.</p></article>
+        <article><strong>Crabs</strong><p>Users can enter side-to-side width or carapace length. The paired measurements in the dataset build the sideways-entry profile, which is projected from 0° to 49°.</p></article>
         <article><strong>Terrapins</strong><p>Regional carapace width and shell height profiles are projected from 0° to 30°.</p></article>
         <article><strong>Regional scaling</strong><p>Crab width or length, crab height, adult male terrapins, and adult female terrapins are rescaled separately to the entered regional values.</p></article>
-        <article><strong>BRD-A</strong><p>Forty-nine arched openings use 5 mm width and height increments around the revised 76 × 67 mm baseline.</p></article>
+        <article><strong>BRD-A</strong><p>Forty-nine arched openings use 5 mm width and height increments around the revised 77 × 65 mm baseline, with a 53 mm side height.</p></article>
       </div>
       <details class="brd-disclosure">
         <summary>Research-use note</summary>

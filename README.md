@@ -8,7 +8,7 @@ A static, multi-page academic website for Travis M. Thomas. It can be deployed d
 
 The current site is a working preview populated with approved lab copy, project descriptions, teaching material, team names, photographs, and 27 publication records. Before connecting Google Sheets or launching on the live domain, work through [QUESTIONS_FOR_TRAVIS.md](QUESTIONS_FOR_TRAVIS.md).
 
-The `/brd-tool/` route contains an interactive BRD-A sensitivity simulator based on the professor's revised R model and 2,295-profile dataset. It accepts crab side-to-side width or carapace length plus body height, converts between the paired crab measurements in the dataset, and keeps separate adult male and female terrapin inputs. A three-position goal slider ranks the 49-design, 5 mm grid for terrapin protection, the combined tradeoff, or maximum blue-crab size. The browser implementation includes the supplied smoothed crab and domed terrapin geometry, natural roll limits, and an optimized BRD-A boundary search.
+The `/brd-tool/` route contains an interactive BRD-A sensitivity simulator based on the professor's revised R model and 2,295-profile dataset. It accepts crab side-to-side width or carapace length plus body height, converts between the paired crab measurements in the dataset, and keeps separate adult male and female terrapin inputs. A three-position goal slider ranks the 49-design, 5 mm grid around the revised 77 × 65 × 53 mm BRD-A baseline for terrapin protection, the combined tradeoff, or maximum blue-crab size. The browser implementation includes the supplied Chaikin-smoothed crab and terrapin geometry, 1° biologically plausible rolls, and the revised coarse/cosine BRD-A boundary search.
 
 ## Local preview
 

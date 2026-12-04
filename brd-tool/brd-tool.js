@@ -1,9 +1,10 @@
 const DATA_URL = "/brd-tool/DATA_SIMS_BRD.A_2026-2.csv";
-const BASE_BRD = Object.freeze({ width: 76, height: 67, sideHeight: 51 });
-const CRAB_ROLLS = Array.from({ length: 25 }, (_, index) => index * 2);
-const TERRAPIN_ROLLS = Array.from({ length: 16 }, (_, index) => index * 2);
-const CRAB_TEMPLATE = simplifyPolygon(buildCrabTemplate(), 52);
-const BOUNDARY_SEARCH_STEPS = 21;
+const BASE_BRD = Object.freeze({ width: 77, height: 65, sideHeight: 53 });
+const CRAB_ROLLS = Array.from({ length: 50 }, (_, index) => index);
+const TERRAPIN_ROLLS = Array.from({ length: 31 }, (_, index) => index);
+const TEMPLATE_VERTEX_COUNT = 224;
+const CRAB_TEMPLATE = simplifyPolygon(buildCrabTemplate(), TEMPLATE_VERTEX_COUNT);
+const TERRAPIN_TEMPLATE = simplifyPolygon(buildTerrapinTemplate(), TEMPLATE_VERTEX_COUNT);
 const PRIORITY_OPTIONS = Object.freeze({
   0: { value: "protection", label: "Maximize terrapin protection" },
   1: { value: "balanced", label: "Maximize both" },
@@ -35,27 +36,62 @@ function buildCrabTemplate() {
   const leftSide = rightSide
     .map(([x, z]) => [-x, z])
     .reverse();
-  let points = [...leftSide, ...rightSide.slice(1)];
+  const rightInverted = rightSide
+    .map(([x, z]) => [x, -z])
+    .reverse();
+  return normalizeTemplate(chaikinSmooth([...leftSide, ...rightInverted], 4));
+}
 
-  for (let iteration = 0; iteration < 4; iteration += 1) {
-    const smoothed = [];
-    points.forEach((point, index) => {
-      const next = points[(index + 1) % points.length];
-      smoothed.push([
+function buildTerrapinTemplate() {
+  const rightSide = [
+    [0.00, 1.00],
+    [0.20, 0.95],
+    [0.38, 0.80],
+    [0.50, 0.55],
+    [0.48, 0.28],
+    [0.35, 0.08],
+    [0.15, 0.00],
+    [0.00, 0.00]
+  ];
+  const leftSide = rightSide
+    .map(([x, z]) => [-x, z])
+    .reverse();
+  const vertices = [
+    ...leftSide.slice(0, -1),
+    ...rightSide.slice(0, -1)
+  ];
+  return normalizeTemplate(chaikinSmooth(vertices, 4), true);
+}
+
+function chaikinSmooth(points, iterations) {
+  let smoothedPoints = points;
+  for (let iteration = 0; iteration < iterations; iteration += 1) {
+    const nextPoints = [];
+    smoothedPoints.forEach((point, index) => {
+      const next = smoothedPoints[(index + 1) % smoothedPoints.length];
+      nextPoints.push([
         0.75 * point[0] + 0.25 * next[0],
         0.75 * point[1] + 0.25 * next[1]
       ]);
-      smoothed.push([
+      nextPoints.push([
         0.25 * point[0] + 0.75 * next[0],
         0.25 * point[1] + 0.75 * next[1]
       ]);
     });
-    points = smoothed;
+    smoothedPoints = nextPoints;
   }
+  return smoothedPoints;
+}
 
+function normalizeTemplate(points, centerZ = false) {
+  const xValues = points.map(point => point[0]);
   const zValues = points.map(point => point[1]);
+  const xSpan = Math.max(...xValues) - Math.min(...xValues);
   const zSpan = Math.max(...zValues) - Math.min(...zValues);
-  return points.map(([x, z]) => [x, z / zSpan]);
+  return points.map(([x, z]) => [
+    x / xSpan,
+    z / zSpan - (centerZ ? 0.5 : 0)
+  ]);
 }
 
 function simplifyPolygon(points, targetCount) {
@@ -66,21 +102,8 @@ function simplifyPolygon(points, targetCount) {
   });
 }
 
-function terrapinTemplate(width, height, domeRatio = 0.9, arcPoints = 20) {
-  const halfWidth = width / 2;
-  const halfHeight = height / 2;
-  const domeWidth = width * domeRatio / 2;
-  const points = [
-    [halfWidth, -halfHeight],
-    [-halfWidth, -halfHeight],
-    [-domeWidth, 0]
-  ];
-  for (let index = 0; index < arcPoints; index += 1) {
-    const angle = Math.PI - index * Math.PI / (arcPoints - 1);
-    points.push([domeWidth * Math.cos(angle), halfHeight * Math.sin(angle)]);
-  }
-  points.push([domeWidth, 0]);
-  return points;
+function terrapinTemplate(width, height) {
+  return TERRAPIN_TEMPLATE.map(([x, z]) => [x * width, z * height]);
 }
 
 function parseCsvLine(line) {
@@ -306,34 +329,33 @@ function getProjection(profile, degrees) {
   return profile.projections.get(degrees);
 }
 
-function orderedCenters(minimum, maximum) {
-  if (Math.abs(maximum - minimum) < 1e-9) return [(minimum + maximum) / 2];
-  const values = Array.from({ length: BOUNDARY_SEARCH_STEPS }, (_, index) =>
-    minimum + index * (maximum - minimum) / (BOUNDARY_SEARCH_STEPS - 1)
-  );
-  const middle = Math.floor(values.length / 2);
-  const ordered = [values[middle]];
-  for (let offset = 1; offset <= middle; offset += 1) {
-    if (middle - offset >= 0) ordered.push(values[middle - offset]);
-    if (middle + offset < values.length) ordered.push(values[middle + offset]);
+function searchCenters(minimum, maximum, count, useCosine) {
+  if (count === 1 || Math.abs(maximum - minimum) < 1e-9) {
+    return [(minimum + maximum) / 2];
   }
-  return ordered;
+  const values = Array.from({ length: count }, (_, index) => {
+    const position = useCosine
+      ? (1 - Math.cos(Math.PI * index / (count - 1))) / 2
+      : index / (count - 1);
+    return minimum + position * (maximum - minimum);
+  });
+  if (minimum <= 0 && maximum >= 0) values.push(0);
+  return [...new Set(values)].sort((a, b) => Math.abs(a) - Math.abs(b));
 }
 
-function projectionPasses(projection, brd) {
-  if (projection.width > brd.width || projection.height > brd.height) return false;
+function projectionPassesCore(projection, brd, centerCount, useCosine) {
   const halfWidth = brd.width / 2;
   const minimumCenter = -halfWidth - projection.minX;
   const maximumCenter = halfWidth - projection.maxX;
   if (minimumCenter > maximumCenter) return false;
 
-  for (const centerX of orderedCenters(minimumCenter, maximumCenter)) {
+  for (const centerX of searchCenters(minimumCenter, maximumCenter, centerCount, useCosine)) {
     let lowerCenterZ = -Infinity;
     let upperCenterZ = Infinity;
     for (let index = 0; index < projection.vertices.length; index += 2) {
       const x = projection.vertices[index] + centerX;
       const z = projection.vertices[index + 1];
-      if (Math.abs(x) > halfWidth + 1e-7) {
+      if (Math.abs(x) > halfWidth + 1e-9) {
         lowerCenterZ = 1;
         upperCenterZ = 0;
         break;
@@ -341,11 +363,17 @@ function projectionPasses(projection, brd) {
       const halfHeight = openingHeightAtX(Math.abs(x), brd) / 2;
       lowerCenterZ = Math.max(lowerCenterZ, -halfHeight - z);
       upperCenterZ = Math.min(upperCenterZ, halfHeight - z);
-      if (lowerCenterZ > upperCenterZ + 1e-7) break;
+      if (lowerCenterZ > upperCenterZ + 1e-9) break;
     }
-    if (lowerCenterZ <= upperCenterZ + 1e-7) return true;
+    if (lowerCenterZ <= upperCenterZ + 1e-9) return true;
   }
   return false;
+}
+
+function projectionPasses(projection, brd) {
+  if (projection.width > brd.width || projection.height > brd.height) return false;
+  if (projectionPassesCore(projection, brd, 8, false)) return true;
+  return projectionPassesCore(projection, brd, 60, true);
 }
 
 function evaluateProfile(profile, brd, includeAllAngles = false) {
