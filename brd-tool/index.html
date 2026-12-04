@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore BRD-A opening sizes and compare modeled crab passage with diamondback terrapin protection.">
+  <title>BRD Sizing Tool | ETAL</title>
+  <link rel="icon" href="/assets/sast-skull.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="/v3.css?v=20261118c">
+  <script src="/brd-tool/brd-tool.js?v=20261118c" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-note">University of Florida · Ecosystem research, technology, and analytics</div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="/"><strong>ETAL</strong><span>Ecosystem Technology and Analytics Lab</span></a>
+      <div class="nav-links"><a href="/research/">Research</a><a href="/projects/">Projects</a><a href="/team/">People</a><a href="/teaching/">Teaching</a><a href="/publications/">Publications</a><a href="/news/">News</a><a href="/brd-tool/" aria-current="page">BRD Tool</a><a href="/contact/">Contact</a></div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="brd-hero">
+      <div class="brd-hero-copy">
+        <p class="eyebrow">Bycatch reduction device simulator</p>
+        <h1>Size a BRD for catch and protection.</h1>
+        <p class="lede">Test BRD-A openings against 2,295 revised crab and terrapin profiles, then compare catch and protection tradeoffs.</p>
+      </div>
+      <figure class="brd-hero-image">
+        <img src="/assets/etal-terrapin-scan.webp" alt="Three-dimensional scan of a terrapin used in ecological research" width="900" height="675">
+        <figcaption>A geometric model tests whether projected body profiles fit through an opening at biologically plausible roll angles.</figcaption>
+      </figure>
+    </section>
+
+    <section class="brd-tool-shell" aria-labelledby="simulator-title">
+      <div class="brd-controls">
+        <div>
+          <h2 id="simulator-title">Enter local population data</h2>
+          <p class="brd-section-intro">Use regional crab and terrapin measurements, then find or test a BRD-A opening. All measurements are in millimeters.</p>
+        </div>
+
+        <form id="brd-form" class="brd-form" novalidate>
+          <section class="brd-form-section population-section" aria-labelledby="population-heading">
+            <div class="brd-form-section-heading">
+              <div><h3 id="population-heading">Regional animal measurements</h3><p>Enter one crab population and separate adult male and female terrapin measurements.</p></div>
+              <button class="text-button" id="reset-population" type="button">Use reference data</button>
+            </div>
+
+            <div class="field-group full">
+              <label for="population-label">Population or region label <span>(optional)</span></label>
+              <input id="population-label" name="populationLabel" type="text" maxlength="80" placeholder="Example: Chesapeake Bay">
+            </div>
+
+            <fieldset class="species-fields">
+              <legend>Crab measurements</legend>
+              <p>Crabs enter sideways. Choose the measurement available from the regional survey and enter body height.</p>
+              <div class="measurement-choice" role="radiogroup" aria-label="Crab size measurement">
+                <label><input type="radio" name="crabMeasurement" value="width" checked><span>Side-to-side width</span></label>
+                <label><input type="radio" name="crabMeasurement" value="length"><span>Carapace length</span></label>
+              </div>
+              <div class="species-measurements">
+                <div class="field-group">
+                  <label for="crab-mean-size" id="crab-mean-size-label">Mean side-to-side width</label>
+                  <div class="unit-input"><input id="crab-mean-size" name="crabMeanSize" type="number" min="40" max="300" step="0.1" value="180.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="crab-max-size" id="crab-max-size-label">Maximum side-to-side width</label>
+                  <div class="unit-input"><input id="crab-max-size" name="crabMaxSize" type="number" min="40" max="300" step="0.1" value="220.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="crab-mean-height">Mean height</label>
+                  <div class="unit-input"><input id="crab-mean-height" name="crabMeanHeight" type="number" min="10" max="120" step="0.1" value="42.2" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="crab-max-height">Maximum height</label>
+                  <div class="unit-input"><input id="crab-max-height" name="crabMaxHeight" type="number" min="10" max="150" step="0.1" value="56.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+              </div>
+              <p class="measurement-note" id="crab-measurement-note">The supplied crab records convert side-to-side width to the carapace-length profile used by the entry model.</p>
+            </fieldset>
+
+            <fieldset class="species-fields">
+              <legend>Adult male terrapins</legend>
+              <p>Use carapace width and shell height for the regional adult male population.</p>
+              <div class="species-measurements">
+                <div class="field-group">
+                  <label for="male-terrapin-mean-width">Mean width</label>
+                  <div class="unit-input"><input id="male-terrapin-mean-width" name="maleTerrapinMeanWidth" type="number" min="20" max="250" step="0.1" value="86.4" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="male-terrapin-max-width">Maximum width</label>
+                  <div class="unit-input"><input id="male-terrapin-max-width" name="maleTerrapinMaxWidth" type="number" min="20" max="320" step="0.1" value="111.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="male-terrapin-mean-height">Mean height</label>
+                  <div class="unit-input"><input id="male-terrapin-mean-height" name="maleTerrapinMeanHeight" type="number" min="10" max="150" step="0.1" value="43.3" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="male-terrapin-max-height">Maximum height</label>
+                  <div class="unit-input"><input id="male-terrapin-max-height" name="maleTerrapinMaxHeight" type="number" min="10" max="200" step="0.1" value="58.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="species-fields">
+              <legend>Adult female terrapins</legend>
+              <p>Use carapace width and shell height for the regional adult female population.</p>
+              <div class="species-measurements">
+                <div class="field-group">
+                  <label for="female-terrapin-mean-width">Mean width</label>
+                  <div class="unit-input"><input id="female-terrapin-mean-width" name="femaleTerrapinMeanWidth" type="number" min="20" max="250" step="0.1" value="128.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="female-terrapin-max-width">Maximum width</label>
+                  <div class="unit-input"><input id="female-terrapin-max-width" name="femaleTerrapinMaxWidth" type="number" min="20" max="320" step="0.1" value="172.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="female-terrapin-mean-height">Mean height</label>
+                  <div class="unit-input"><input id="female-terrapin-mean-height" name="femaleTerrapinMeanHeight" type="number" min="10" max="150" step="0.1" value="71.4" inputmode="decimal" required><span>mm</span></div>
+                </div>
+                <div class="field-group">
+                  <label for="female-terrapin-max-height">Maximum height</label>
+                  <div class="unit-input"><input id="female-terrapin-max-height" name="femaleTerrapinMaxHeight" type="number" min="10" max="200" step="0.1" value="100.0" inputmode="decimal" required><span>mm</span></div>
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="population-method-note">The model preserves the shape of the supplied reference distribution while aligning it to the regional means and maxima entered here.</p>
+          </section>
+
+          <section class="brd-form-section opening-section" aria-labelledby="opening-heading">
+            <div class="brd-form-section-heading"><div><h3 id="opening-heading">BRD opening</h3><p>Test a custom opening or let the model recommend one.</p></div></div>
+
+            <div class="field-group full objective-control">
+              <div class="objective-heading"><label for="brd-priority">Goal: <strong id="priority-value">Maximize both</strong></label></div>
+              <input id="brd-priority" name="priority" type="range" min="0" max="2" step="1" value="1" aria-valuetext="Maximize both">
+              <div class="objective-labels" aria-hidden="true"><span>Terrapin protection</span><span>Maximize both</span><span>Blue crab size</span></div>
+              <small>Slide between maximum terrapin protection, the strongest combined tradeoff, and the largest blue crab size that can pass.</small>
+            </div>
+
+            <div class="opening-measurements">
+              <div class="field-group">
+                <label for="brd-width">Maximum width</label>
+                <div class="unit-input"><input id="brd-width" name="width" type="number" min="60" max="100" step="0.1" value="76.0" inputmode="decimal" required><span>mm</span></div>
+              </div>
+
+              <div class="field-group">
+                <label for="brd-height">Maximum height</label>
+                <div class="unit-input"><input id="brd-height" name="height" type="number" min="48" max="90" step="0.1" value="67.0" inputmode="decimal" required><span>mm</span></div>
+              </div>
+
+              <div class="field-group full">
+                <label for="brd-side-height">Side height</label>
+                <div class="unit-input"><input id="brd-side-height" name="sideHeight" type="number" min="40" max="80" step="0.1" value="51.0" inputmode="decimal" required><span>mm</span></div>
+                <small>The straight side section before the upper and lower arches begin.</small>
+              </div>
+            </div>
+          </section>
+
+          <p class="form-error" id="brd-form-error" role="alert" hidden></p>
+          <div class="brd-form-actions">
+            <button class="button" type="submit">Run simulation</button>
+            <button class="button secondary" id="recommend-button" type="button">Find recommended size</button>
+          </div>
+        </form>
+
+        <div class="brd-dataset-note">
+          <strong>Data in this model</strong>
+          <dl>
+            <div><dt>Crab profiles</dt><dd>1,089</dd></div>
+            <div><dt>Terrapin profiles</dt><dd>1,206</dd></div>
+            <div><dt>Size variants</dt><dd>49</dd></div>
+          </dl>
+          <p id="population-basis">Using the revised reference measurements. Adult male and female terrapins are identified from the supplied record IDs and modeled separately.</p>
+        </div>
+      </div>
+
+      <div class="brd-output" aria-live="polite" aria-busy="true">
+        <div class="brd-opening-panel">
+          <div class="brd-opening-heading">
+            <div><span>BRD-A opening</span><strong id="opening-size">76.0 × 67.0 mm</strong></div>
+            <span id="opening-change">Baseline size</span>
+          </div>
+          <div class="brd-opening-stage" aria-hidden="true">
+            <div class="brd-opening" id="brd-opening"><span>76.0</span><i>67.0</i></div>
+          </div>
+          <p class="brd-roll-note">Natural roll limit: <strong id="roll-limit">41.4°</strong></p>
+        </div>
+
+        <div id="brd-loading" class="brd-loading">
+          <span></span><span></span><span></span><span></span>
+          <p>Running geometric projections across the regional size profile.</p>
+        </div>
+
+        <div id="brd-results" hidden>
+          <div class="brd-result-head">
+            <div>
+              <span id="result-label">Custom simulation</span>
+              <h2 id="result-title">Modeled outcome</h2>
+            </div>
+            <button class="text-button" id="apply-recommendation" type="button" hidden>Use this size</button>
+          </div>
+
+          <div class="brd-metrics">
+            <article><span>Crabs passing</span><strong id="metric-crabs">0.0%</strong><p id="metric-crabs-count">0 of 1,089 profiles</p></article>
+            <article><span>Largest crab passing</span><strong id="metric-crab-size">0.0 mm</strong><p id="metric-crab-size-note">Side-to-side carapace width</p></article>
+            <article><span>All adult terrapins blocked</span><strong id="metric-terrapins">0.0%</strong><p id="metric-terrapins-count">0 of 1,206 profiles</p></article>
+            <article><span>Adult males blocked</span><strong id="metric-male-terrapins">0.0%</strong><p id="metric-male-terrapins-count">0 of 376 profiles</p></article>
+            <article><span>Adult females blocked</span><strong id="metric-female-terrapins">0.0%</strong><p id="metric-female-terrapins-count">0 of 830 profiles</p></article>
+            <article><span>All profiles blocked</span><strong id="metric-blocked">0.0%</strong><p id="metric-blocked-count">0 of 2,295 profiles</p></article>
+            <article><span>Passable orientations</span><strong id="metric-angles">0.0%</strong><p>Modeled natural roll angles</p></article>
+          </div>
+
+          <div class="brd-interpretation">
+            <h3>What this result means</h3>
+            <p id="result-interpretation"></p>
+          </div>
+        </div>
+
+        <div class="brd-error-state" id="brd-error-state" hidden>
+          <h2>The simulation could not run.</h2>
+          <p>Check the animal and opening measurements, then try again.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brd-comparison-section" aria-labelledby="comparison-title">
+      <div class="brd-comparison-heading">
+        <h2 id="comparison-title">Compare nearby designs</h2>
+        <p>These are the strongest tradeoffs from the BRD-A sensitivity grid for the regional population entered above.</p>
+      </div>
+      <div class="brd-comparison" id="brd-comparison">
+        <p class="brd-empty">Comparison designs will appear after the model runs.</p>
+      </div>
+    </section>
+
+    <section class="brd-method-section">
+      <div class="brd-method-copy">
+        <h2>How the model works</h2>
+        <p>The browser model follows the supplied two-stage geometry: reject profiles larger than the opening, then test projected profiles across biologically plausible roll angles.</p>
+      </div>
+      <div class="brd-method-list">
+        <article><strong>Crabs</strong><p>Users can enter side-to-side width or carapace length. The paired measurements in the dataset build the sideways-entry profile, which is projected from 0° to 48°.</p></article>
+        <article><strong>Terrapins</strong><p>Regional carapace width and shell height profiles are projected from 0° to 30°.</p></article>
+        <article><strong>Regional scaling</strong><p>Crab width or length, crab height, adult male terrapins, and adult female terrapins are rescaled separately to the entered regional values.</p></article>
+        <article><strong>BRD-A</strong><p>Forty-nine arched openings use 5 mm width and height increments around the revised 76 × 67 mm baseline.</p></article>
+      </div>
+      <details class="brd-disclosure">
+        <summary>Research-use note</summary>
+        <p>This is a decision-support preview, not a regulatory approval or a field-performance guarantee. Mean and maximum values cannot reproduce a complete field distribution, so regional percentages are modeled estimates. The browser implementation translates the supplied R geometry and uses an optimized boundary search. Validate outputs against the complete R workflow and field trials before manufacturing or deployment.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><div><strong>ETAL</strong><p>Ecosystem Technology and Analytics Lab · University of Florida</p></div><div class="footer-links"><a href="/research/">Research</a><a href="/publications/">Publications</a><a href="/contact/">Contact</a></div></div>
+  </footer>
+</body>
+</html>

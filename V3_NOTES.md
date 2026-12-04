@@ -11,6 +11,7 @@ V3 is the active website concept for the Ecosystem Technology and Analytics Lab.
 - Teaching
 - Publications
 - News
+- BRD Sizing Tool
 - Contact
 
 The unlinked `/about/` route remains available as an extended lab overview. The old `/blog/` route redirects to `/news/`.

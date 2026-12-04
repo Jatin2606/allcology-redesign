@@ -4,9 +4,11 @@ This checkout is **V3**, developed on the `codex/allcology-v3` branch. V1 remain
 
 V3 is the website for the **Ecosystem Technology and Analytics Lab (ETAL)**. The current content was integrated from Travis's October 2026 Word brief and publication workbook. See [V3_NOTES.md](V3_NOTES.md) for the page map, Canopy palette, and remaining content needs.
 
-A static, multi-page academic website for Travis M. Thomas. It is designed for Vercel and can read approved content from Google Sheets through a bound Google Apps Script.
+A static, multi-page academic website for Travis M. Thomas. It can be deployed directly to Netlify or Vercel and can read approved content from Google Sheets through a bound Google Apps Script.
 
 The current site is a working preview populated with approved lab copy, project descriptions, teaching material, team names, photographs, and 27 publication records. Before connecting Google Sheets or launching on the live domain, work through [QUESTIONS_FOR_TRAVIS.md](QUESTIONS_FOR_TRAVIS.md).
+
+The `/brd-tool/` route contains an interactive BRD-A sensitivity simulator based on the professor's revised R model and 2,295-profile dataset. It accepts crab side-to-side width or carapace length plus body height, converts between the paired crab measurements in the dataset, and keeps separate adult male and female terrapin inputs. A three-position goal slider ranks the 49-design, 5 mm grid for terrapin protection, the combined tradeoff, or maximum blue-crab size. The browser implementation includes the supplied smoothed crab and domed terrapin geometry, natural roll limits, and an optimized BRD-A boundary search.
 
 ## Local preview
 
@@ -54,3 +56,7 @@ Paste that URL into the `image` column. Image descriptions belong in `imageAlt`.
 ## Vercel
 
 Create a new Vercel project with this directory as its root. No build command or output directory is required. Connect `allcology.com` only after the preview has been reviewed and the domain owner can access its DNS settings.
+
+## Netlify
+
+Import this repository into the existing Allcology Netlify team and select the `codex/allcology-v3` branch. The site is buildless: leave the build command empty and publish the repository root (`.`). The included `netlify.toml` records those settings and the site security headers. Review the generated `netlify.app` preview before assigning `allcology.com` and `www.allcology.com` to the deployment.
